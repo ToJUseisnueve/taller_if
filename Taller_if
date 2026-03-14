@@ -1,0 +1,106 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main() {
+    int opcion;
+
+    do {
+        cout << "\n========================================" << endl;
+        cout << "   CONSOLIDADO DE EJERCICIOS C++" << endl;
+        cout << "========================================" << endl;
+        cout << "1. Ejercicio 1 (Año Bisiesto)" << endl;
+        cout << "2. Ejercicio 2 (Sistema de Calificaciones)" << endl;
+        cout << "3. Ejercicio 3 (Menú con Switch)" << endl;
+        cout << "4. Ejercicio 4 (Validador de Contraseña)" << endl;
+        cout << "5. Ejercicio 5 (Sistema de Puntos)" << endl;
+        cout << "0. Salir" << endl;
+        cout << "Seleccione una opcion: ";
+        cin >> opcion;
+        cout << "----------------------------------------\n" << endl;
+
+        switch (opcion) {
+            
+            case 1: {
+                // EJERCICIO 1: DETERMINAR SI UN AÑO ES BISIESTO
+                int anio;
+                cout << "[EJERCICIO 1] Ingrese un año: ";
+                cin >> anio;
+                if ((anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0)) {
+                    cout << "Resultado: " << anio << " es bisiesto." << endl;
+                } else {
+                    cout << "Resultado: " << anio << " no es bisiesto." << endl;
+                }
+                break;
+            }
+
+            case 2: {
+                // EJERCICIO 2: DESARROLLA UN SISTEMA DE CALIFICACIONES MÁS DETALLADO
+                float nota;
+                cout << "[EJERCICIO 2] Ingrese la calificacion (0-100): ";
+                cin >> nota;
+                cout << "Nivel: ";
+                if (nota >= 90) cout << "Excelente (A)" << endl;
+                else if (nota >= 80) cout << "Muy Bueno (B)" << endl;
+                else if (nota >= 70) cout << "Bueno (C)" << endl;
+                else if (nota >= 60) cout << "Suficiente (D)" << endl;
+                else cout << "Insuficiente (F)" << endl;
+                break;
+            }
+
+            case 3: {
+                // EJERCICIO 3: CREA UN MENÚ DE OPCIONES USANDO SWITCH
+                int seleccion;
+                cout << "[EJERCICIO 3] --- MENÚ DE OPCIONES ---" << endl;
+                cout << "1. Ver Perfil\n2. Ajustes\n3. Ayuda" << endl;
+                cout << "Seleccione: ";
+                cin >> seleccion;
+                switch(seleccion) {
+                    case 1: cout << "Abriendo perfil de usuario..." << endl; break;
+                    case 2: cout << "Cargando ajustes del sistema..." << endl; break;
+                    case 3: cout << "Mostrando centro de ayuda..." << endl; break;
+                    default: cout << "Opción no reconocida." << endl;
+                }
+                break;
+            }
+
+            case 4: {
+                // EJERCICIO 4: IMPLEMENTA UN VALIDADOR DE CONTRASEÑAS
+                string passCorrecta = "admin2024";
+                string intento;
+                cout << "[EJERCICIO 4] Ingrese la contraseña: ";
+                cin >> intento;
+                if (intento == passCorrecta) {
+                    cout << "VALIDACIÓN EXITOSA. Acceso permitido." << endl;
+                } else {
+                    cout << "VALIDACIÓN FALLIDA. Contraseña incorrecta." << endl;
+                }
+                break;
+            }
+
+            case 5: {
+                // EJERCICIO 5: DESARROLLA UN SISTEMA DE PUNTOS PARA UN JUEGO
+                int pts;
+                cout << "[EJERCICIO 5] Ingrese sus puntos acumulados: ";
+                cin >> pts;
+                cout << "Rango alcanzado: ";
+                if (pts < 100) cout << "Nivel Hierro" << endl;
+                else if (pts < 500) cout << "Nivel Oro" << endl;
+                else if (pts < 1000) cout << "Nivel Diamante" << endl;
+                else cout << "Nivel Inmortal" << endl;
+                break;
+            }
+
+            case 0:
+                cout << "Cerrando programa..." << endl;
+                break;
+
+            default:
+                cout << "Opción inválida." << endl;
+        }
+
+    } while (opcion != 0);
+
+    return 0;
+}
